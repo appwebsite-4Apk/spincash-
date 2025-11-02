@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scratch & Win - Earn Coins</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff6b6b;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --dark: #2d3436;
+            --light: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .user-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+        
+        .user-id {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .balance-section {
+            text-align: right;
+        }
+        
+        .balance-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        
+        .balance-amount {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .coin-icon {
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-icon {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .stat-info {
+            flex: 1;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        /* Scratch Card Section - MAIN PAGE */
+        .scratch-section {
+            background: var(--card-bg);
+            margin-bottom: 20px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+        
+        .section-title {
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .scratch-subtitle {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+        
+        .scratch-container {
+            background: linear-gradient(45deg, #ffcc00, #ff9900);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 0 auto 25px;
+            position: relative;
+            max-width: 320px;
+        }
+        
+        .scratch-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 15px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        #scratchCanvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+        
+        .scratch-result {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            display: none;
+            text-align: center;
+        }
+        
+        .scratch-instruction {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+        
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .game-card {
+            background: var(--card-bg);
+            padding: 20px 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .game-card:active {
+            transform: scale(0.95);
+        }
+        
+        .game-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .game-title {
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .game-subtitle {
+            font-size: 0.7rem;
+            color: #666;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #666;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+        }
+        
+        .nav-icon {
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+        
+        /* Page Styles */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        /* Professional Login Page */
+        .login-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin: 20px 0;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-logo {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .login-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .login-subtitle {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        .login-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Professional Referral Page */
+        .referral-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .referral-link-box {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+        
+        .referral-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+        }
+        
+        .referral-stat {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            flex: 1;
+            margin: 0 5px;
+        }
+        
+        .referral-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+        
+        .referral-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .progress-container {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            height: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .copy-btn {
+            background: var(--card-bg);
+            color: var(--dark);
+            border: 2px solid #e0e0e0;
+        }
+        
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+        }
+        
+        /* Professional Redeem Page */
+        .redeem-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .redeem-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            color: var(--success);
+            margin: 20px 0;
+        }
+        
+        .redeem-details {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .payment-warning {
+            background: rgba(255, 193, 7, 0.2);
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            color: #ffc107;
+        }
+        
+        .payment-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        
+        .payment-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--dark);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            background: rgba(0, 0, 0, 0.8);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .admin-content {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            color: var(--dark);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .admin-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+        
+        .close-admin {
+            background: var(--accent);
+            border: none;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        /* Spin Page */
+        .spin-section {
+            background: var(--card-bg);
+            margin-bottom: 20px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+        
+        .wheel-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 25px;
+        }
+        
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                #ff6b6b 0deg 45deg,
+                #ffa726 45deg 90deg,
+                #ffee58 90deg 135deg,
+                #66bb6a 135deg 180deg,
+                #42a5f5 180deg 225deg,
+                #5c6bc0 225deg 270deg,
+                #ab47bc 270deg 315deg,
+                #ff6b6b 315deg 360deg
+            );
+            position: relative;
+            transition: transform 3s cubic-bezier(0.2, 0.8, 0.3, 1);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+            border: 8px solid white;
+        }
+        
+        .wheel-item {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: center left;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            width: 100px;
+            text-align: center;
+        }
+        
+        .wheel-item:nth-child(1) { transform: translateY(-50%) rotate(22.5deg); }
+        .wheel-item:nth-child(2) { transform: translateY(-50%) rotate(67.5deg); }
+        .wheel-item:nth-child(3) { transform: translateY(-50%) rotate(112.5deg); }
+        .wheel-item:nth-child(4) { transform: translateY(-50%) rotate(157.5deg); }
+        .wheel-item:nth-child(5) { transform: translateY(-50%) rotate(202.5deg); }
+        .wheel-item:nth-child(6) { transform: translateY(-50%) rotate(247.5deg); }
+        .wheel-item:nth-child(7) { transform: translateY(-50%) rotate(292.5deg); }
+        .wheel-item:nth-child(8) { transform: translateY(-50%) rotate(337.5deg); }
+        
+        .spin-pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 40px;
+            background: var(--accent);
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+            z-index: 2;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+        
+        .spin-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            margin: 0 auto;
+        }
+        
+        .spin-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-text {
+            font-size: 1.2rem;
+        }
+        
+        .btn-subtext {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        
+        /* Coin Conversion Info */
+        .coin-info {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #ffd700;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            color: #b8860b;
+        }
+        
+        .coin-rate {
+            font-weight: bold;
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <!-- Scratch Page - MAIN PAGE -->
+    <div id="scratchPage" class="page active">
+        <div class="container">
+            <!-- Header with User Info -->
+            <div class="header">
+                <div class="user-info">
+                    <div class="user-avatar">S</div>
+                    <div class="user-details">
+                        <div class="user-name">Samin Mondal</div>
+                        <div class="user-id">ID: 7319487025</div>
+                    </div>
+                </div>
+                <div class="balance-section">
+                    <div class="balance-label">Coins Balance</div>
+                    <div class="balance-amount">
+                        <span class="coin-icon">🪙</span>
+                        <span id="balanceAmount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <div class="stat-value">
+                            <span class="coin-icon">🪙</span>
+                            <span id="totalCoins">0</span>
+                        </div>
+                        <div class="stat-label">Total Coins Earned</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <div class="stat-value">
+                            <span class="coin-icon">🪙</span>
+                            <span id="biggestWin">0</span>
+                        </div>
+                        <div class="stat-label">Biggest Win</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coin Conversion Info -->
+            <div class="coin-info">
+                <strong>💰 Coin Exchange Rate:</strong><br>
+                <span class="coin-rate">10,000 Coins = ₹1,000</span><br>
+                <small>Earn coins and convert to real money!</small>
+            </div>
+
+            <!-- Main Scratch Card Section -->
+            <div class="scratch-section">
+                <h2 class="section-title">Scratch & Win Coins</h2>
+                <p class="scratch-subtitle">Scratch to reveal random coin prizes (5-500)!</p>
+                
+                <div class="scratch-container">
+                    <div class="scratch-card">
+                        <canvas id="scratchCanvas"></canvas>
+                        <div class="scratch-result" id="scratchResult"></div>
+                    </div>
+                </div>
+                
+                <p class="scratch-instruction">Scratch completely to reveal your coin prize</p>
+                <p class="scratch-instruction">Coins will be automatically added to your balance</p>
+            </div>
+
+            <!-- Game Cards Grid -->
+            <div class="games-grid">
+                <div class="game-card" onclick="showPage('spinPage')">
+                    <div class="game-icon">🎡</div>
+                    <div class="game-title">Spin Wheel</div>
+                    <div class="game-subtitle">Spin to Win Coins</div>
+                </div>
+                <div class="game-card" onclick="showPage('referralPage')">
+                    <div class="game-icon">👥</div>
+                    <div class="game-title">Refer Friends</div>
+                    <div class="game-subtitle">Earn 1,000 Coins per referral</div>
+                </div>
+                <div class="game-card" onclick="showPage('redeemPage')">
+                    <div class="game-icon">💳</div>
+                    <div class="game-title">Redeem Coins</div>
+                    <div class="game-subtitle">Convert to Real Money</div>
+                </div>
+                <div class="game-card" onclick="showAdmin()">
+                    <div class="game-icon">⚙️</div>
+                    <div class="game-title">Admin Panel</div>
+                    <div class="game-subtitle">System Settings</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spin Page -->
+    <div id="spinPage" class="page">
+        <div class="container">
+            <h1 class="page-header">Spin & Win Coins</h1>
+            
+            <div class="spin-section">
+                <h2 class="section-title">Spin the Wheel</h2>
+                <p class="scratch-subtitle">Win coins with every spin!</p>
+                
+                <div class="wheel-container">
+                    <div class="wheel" id="wheel">
+                        <div class="wheel-item">🪙10</div>
+                        <div class="wheel-item">🪙100</div>
+                        <div class="wheel-item">🪙500</div>
+                        <div class="wheel-item">🪙50</div>
+                        <div class="wheel-item">🪙200</div>
+                        <div class="wheel-item">🪙1000</div>
+                        <div class="wheel-item">🪙20</div>
+                        <div class="wheel-item">🪙300</div>
+                    </div>
+                    <div class="spin-pointer"></div>
+                </div>
+                
+                <button class="spin-btn" id="spinBtn">
+                    <span class="btn-text">SPIN NOW</span>
+                    <span class="btn-subtext">Win 10 to 1000 Coins</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page">
+        <div class="container">
+            <h1 class="page-header">Login</h1>
+            
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="login-logo">🎯</div>
+                    <h1 class="login-title">Scratch & Win</h1>
+                    <p class="login-subtitle">Login to your account</p>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="loginEmail" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password">
+                </div>
+                
+                <button class="login-btn" onclick="loginUser()">Login</button>
+                
+                <div class="login-footer">
+                    Don't have an account? <a href="#" class="login-link" onclick="showPage('registerPage')">Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="page">
+        <div class="container">
+            <h1 class="page-header">Register</h1>
+            
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="login-logo">🎯</div>
+                    <h1 class="login-title">Create Account</h1>
+                    <p class="login-subtitle">Join Scratch & Win today</p>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="regName" placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="regEmail" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="regPassword" placeholder="Create a password">
+                </div>
+                
+                <button class="login-btn" onclick="registerUser()">Register</button>
+                
+                <div class="login-footer">
+                    Already have an account? <a href="#" class="login-link" onclick="showPage('loginPage')">Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Referral Page -->
+    <div id="referralPage" class="page">
+        <div class="container">
+            <h1 class="page-header">Refer & Earn</h1>
+            
+            <div class="referral-container">
+                <h2 class="section-title">Refer Friends & Earn Coins</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 20px;">Get 1,000 coins for each successful referral!</p>
+                
+                <div class="referral-link-box" id="referralLink">
+                    https://spinearncash.netlify.app?ref=LOADING...
+                </div>
+                
+                <div class="referral-stats">
+                    <div class="referral-stat">
+                        <div class="referral-number" id="referralCount">0</div>
+                        <div class="referral-label">Referred</div>
+                    </div>
+                    <div class="referral-stat">
+                        <div class="referral-number" id="referralNeeded">10</div>
+                        <div class="referral-label">Required</div>
+                    </div>
+                    <div class="referral-stat">
+                        <div class="referral-number">🪙1000</div>
+                        <div class="referral-label">Per Referral</div>
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="referralProgress"></div>
+                </div>
+                <div style="text-align: center; color: #666; font-size: 0.9rem; margin-bottom: 20px;" id="progressText">
+                    0 out of 10 referrals completed
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn copy-btn" onclick="copyReferralLink()">
+                        📋 Copy Link
+                    </button>
+                    <button class="action-btn whatsapp-btn" onclick="shareOnWhatsApp()">
+                        💬 Share on WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Redeem Page -->
+    <div id="redeemPage" class="page">
+        <div class="container">
+            <h1 class="page-header">Redeem Coins</h1>
+            
+            <div class="redeem-card">
+                <h2 class="section-title">Convert Coins to Money</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 20px;">Convert your coins to real money via UPI</p>
+                
+                <div class="redeem-amount">🪙10,000</div>
+                
+                <div class="coin-info">
+                    <strong>💰 Exchange Rate:</strong><br>
+                    <span class="coin-rate">10,000 Coins = ₹1,000</span>
+                </div>
+                
+                <div class="redeem-details">
+                    <div class="detail-item">
+                        <span>Coins Required:</span>
+                        <span style="font-weight: bold;">🪙 10,000</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>You Will Receive:</span>
+                        <span style="color: var(--success); font-weight: bold;">₹1,000</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Processing Fee:</span>
+                        <span style="color: var(--accent); font-weight: bold;">₹100</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Referrals Required:</span>
+                        <span style="font-weight: bold;">10</span>
+                    </div>
+                </div>
+                
+                <div class="payment-warning">
+                    <i class="fas fa-exclamation-circle"></i> 
+                    Pay ₹100 processing fee first to confirm withdrawal
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">UPI ID</label>
+                    <input type="text" class="form-input" id="upiId" placeholder="Enter your UPI ID">
+                </div>
+                
+                <button class="payment-btn" id="payFeeBtn" onclick="payProcessingFee()">
+                    Pay ₹100 Processing Fee
+                </button>
+                
+                <button class="payment-btn" id="redeemBtn" disabled style="background: #cccccc;">
+                    Complete Requirements to Redeem
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-content">
+            <h2 class="admin-title">Admin Panel</h2>
+            
+            <div class="form-group">
+                <label class="form-label">Admin Email</label>
+                <input type="email" class="form-input" id="adminEmail" value="fliiipkartpro781185@gmail.com" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Payment Gateway</label>
+                <select class="form-input" id="paymentGateway">
+                    <option value="razorpay">Razorpay</option>
+                    <option value="cashfree">Cashfree</option>
+                    <option value="payu">PayU Finance</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">UPI Details</label>
+                <input type="text" class="form-input" id="upiDetails" placeholder="Enter UPI details">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Payment Link (₹100 Processing Fee)</label>
+                <input type="text" class="form-input" id="paymentLink" placeholder="Enter payment link for processing fee">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Coin Exchange Rate</label>
+                <input type="text" class="form-input" id="coinRate" value="10000 Coins = ₹1000" readonly>
+            </div>
+            
+            <button class="close-admin" onclick="closeAdmin()">Close Admin Panel</button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="showPage('scratchPage')">
+            <div class="nav-icon">🎁</div>
+            <div class="nav-text">Scratch</div>
+        </div>
+        <div class="nav-item" onclick="showPage('spinPage')">
+            <div class="nav-icon">🎡</div>
+            <div class="nav-text">Spin</div>
+        </div>
+        <div class="nav-item" onclick="showPage('loginPage')">
+            <div class="nav-icon">👤</div>
+            <div class="nav-text">Profile</div>
+        </div>
+        <div class="nav-item" onclick="showPage('referralPage')">
+            <div class="nav-icon">👥</div>
+            <div class="nav-text">Refer</div>
+        </div>
+        <div class="nav-item" onclick="showPage('redeemPage')">
+            <div class="nav-icon">💳</div>
+            <div class="nav-text">Redeem</div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables - COIN SYSTEM
+        let coins = parseInt(localStorage.getItem('userCoins')) || 0;
+        let totalCoinsEarned = parseInt(localStorage.getItem('totalCoinsEarned')) || 0;
+        let biggestWin = parseInt(localStorage.getItem('biggestWin')) || 0;
+        let referralCount = parseInt(localStorage.getItem('referralCount')) || 0;
+        let isSpinning = false;
+        let hasPaidProcessingFee = localStorage.getItem('hasPaidProcessingFee') === 'true';
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCoinDisplay();
+            updateStats();
+            updateReferralStats();
+            checkRedeemEligibility();
+            generateReferralLink();
+            initScratchCard();
+            
+            // Initialize spin wheel
+            const spinBtn = document.getElementById('spinBtn');
+            if (spinBtn) {
+                spinBtn.addEventListener('click', spinWheel);
+            }
+        });
+
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            if (pageId === 'spinPage') {
+                setTimeout(() => {
+                    const wheel = document.getElementById('wheel');
+                    wheel.style.transform = 'rotate(0deg)';
+                }, 100);
+            }
+            
+            if (pageId === 'scratchPage') {
+                setTimeout(initScratchCard, 100);
+            }
+        }
+
+        // Update all displays - COIN SYSTEM
+        function updateCoinDisplay() {
+            const balanceElement = document.getElementById('balanceAmount');
+            if (balanceElement) {
+                balanceElement.textContent = coins.toLocaleString();
+            }
+        }
+
+        function updateStats() {
+            const totalCoinsElement = document.getElementById('totalCoins');
+            const biggestWinElement = document.getElementById('biggestWin');
+            
+            if (totalCoinsElement) totalCoinsElement.textContent = totalCoinsEarned.toLocaleString();
+            if (biggestWinElement) biggestWinElement.textContent = biggestWin.toLocaleString();
+        }
+
+        // Scratch card functionality - RANDOM PRIZE SYSTEM (5-500)
+        function initScratchCard() {
+            const canvas = document.getElementById('scratchCanvas');
+            const ctx = canvas.getContext('2d');
+            const result = document.getElementById('scratchResult');
+            
+            // Set canvas size
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            
+            // Generate random prize between 5-500 coins
+            const randomPrize = Math.floor(Math.random() * 496) + 5; // 5 to 500
+            
+            // Initial overlay
+            ctx.fillStyle = '#cccccc';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#666666';
+            ctx.font = '16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Scratch to Win Coins!', canvas.width/2, canvas.height/2);
+            
+            let isDrawing = false;
+            let lastX, lastY;
+            let hasWon = false;
+            
+            // Mouse events
+            canvas.addEventListener('mousedown', startScratching);
+            canvas.addEventListener('mousemove', scratch);
+            canvas.addEventListener('mouseup', stopScratching);
+            
+            // Touch events
+            canvas.addEventListener('touchstart', startScratching);
+            canvas.addEventListener('touchmove', scratch);
+            canvas.addEventListener('touchend', stopScratching);
+            
+            function startScratching(e) {
+                if (hasWon) return;
+                isDrawing = true;
+                const pos = getCursorPosition(e);
+                lastX = pos.x;
+                lastY = pos.y;
+            }
+            
+            function scratch(e) {
+                if (!isDrawing || hasWon) return;
+                
+                e.preventDefault();
+                const pos = getCursorPosition(e);
+                
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.lineWidth = 25;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+                
+                lastX = pos.x;
+                lastY = pos.y;
+                
+                checkScratchCompletion();
+            }
+            
+            function stopScratching() {
+                isDrawing = false;
+            }
+            
+            function getCursorPosition(e) {
+                const rect = canvas.getBoundingClientRect();
+                let x, y;
+                
+                if (e.type.includes('touch')) {
+                    x = e.touches[0].clientX - rect.left;
+                    y = e.touches[0].clientY - rect.top;
+                } else {
+                    x = e.clientX - rect.left;
+                    y = e.clientY - rect.top;
+                }
+                
+                return { x, y };
+            }
+            
+            function checkScratchCompletion() {
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const pixels = imageData.data;
+                let transparentPixels = 0;
+                
+                for (let i = 3; i < pixels.length; i += 4) {
+                    if (pixels[i] === 0) {
+                        transparentPixels++;
+                    }
+                }
+                
+                const transparency = transparentPixels / (pixels.length / 4);
+                
+                if (transparency > 0.5 && !hasWon) {
+                    hasWon = true;
+                    
+                    // Add random prize coins
+                    coins += randomPrize;
+                    totalCoinsEarned += randomPrize;
+                    
+                    if (randomPrize > biggestWin) {
+                        biggestWin = randomPrize;
+                    }
+                    
+                    localStorage.setItem('userCoins', coins);
+                    localStorage.setItem('totalCoinsEarned', totalCoinsEarned);
+                    localStorage.setItem('biggestWin', biggestWin);
+                    
+                    updateCoinDisplay();
+                    updateStats();
+                    
+                    result.innerHTML = `You Won<br><span style="font-size: 2rem;">🪙 ${randomPrize}</span><br>Coins!`;
+                    result.style.display = 'block';
+                    
+                    showToast(`🎁 Congratulations! You won 🪙 ${randomPrize} coins!`);
+                    
+                    // Disable further scratching
+                    isDrawing = false;
+                    canvas.style.pointerEvents = 'none';
+                    
+                    // Reset after 3 seconds
+                    setTimeout(() => {
+                        ctx.fillStyle = '#cccccc';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        ctx.fillStyle = '#666666';
+                        ctx.fillText('Scratch Here to Win!', canvas.width/2, canvas.height/2);
+                        result.style.display = 'none';
+                        canvas.style.pointerEvents = 'auto';
+                        hasWon = false;
+                    }, 3000);
+                }
+            }
+        }
+
+        // Spin wheel functionality - WORKING NOW
+        function spinWheel() {
+            if (isSpinning) return;
+            
+            const wheel = document.getElementById('wheel');
+            const spinBtn = document.getElementById('spinBtn');
+            
+            isSpinning = true;
+            spinBtn.disabled = true;
+            spinBtn.style.opacity = '0.7';
+            
+            // Fixed coin amounts on wheel
+            const wheelPrizes = [10, 100, 500, 50, 200, 1000, 20, 300];
+            const minAmount = 10;
+            const maxAmount = 1000;
+            const winAmount = Math.floor(Math.random() * (maxAmount - minAmount + 1)) + minAmount;
+            
+            // Calculate rotation
+            const rotations = 5;
+            const segments = 8;
+            const segmentAngle = 360 / segments;
+            const randomSegment = Math.floor(Math.random() * segments);
+            const finalRotation = rotations * 360 + (randomSegment * segmentAngle);
+            
+            // Apply rotation
+            wheel.style.transform = `rotate(${finalRotation}deg)`;
+            
+            // Show winning amount after spin
+            setTimeout(() => {
+                // Add coins to balance and stats
+                coins += winAmount;
+                totalCoinsEarned += winAmount;
+                
+                if (winAmount > biggestWin) {
+                    biggestWin = winAmount;
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('userCoins', coins);
+                localStorage.setItem('totalCoinsEarned', totalCoinsEarned);
+                localStorage.setItem('biggestWin', biggestWin);
+                
+                // Update displays
+                updateCoinDisplay();
+                updateStats();
+                
+                // Show success message
+                showToast(`🎉 Congratulations! You won 🪙 ${winAmount} coins!`);
+                
+                // Reset spin button
+                isSpinning = false;
+                spinBtn.disabled = false;
+                spinBtn.style.opacity = '1';
+            }, 3000);
+        }
+
+        // Referral functions - COIN SYSTEM
+        function generateReferralLink() {
+            let userId = localStorage.getItem('userId');
+            if (!userId) {
+                userId = 'USER' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                localStorage.setItem('userId', userId);
+            }
+            
+            const referralLink = "https://spinearncash.netlify.app?ref=" + userId;
+            document.getElementById('referralLink').textContent = referralLink;
+        }
+
+        function copyReferralLink() {
+            const referralLink = document.getElementById('referralLink').textContent;
+            
+            navigator.clipboard.writeText(referralLink).then(() => {
+                showToast("✅ Referral link copied!");
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = referralLink;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast("✅ Referral link copied!");
+            });
+        }
+
+        function shareOnWhatsApp() {
+            const referralLink = document.getElementById('referralLink').textContent;
+            const message = "🎯 আমি Scratch & Win এ coins earn করছি! 10,000 Coins = ₹1,000!\n\n" +
+                           "📲 App Link: " + referralLink + "\n\n" +
+                           "👉 এখনই join করো এবং coins earn শুরু করো!";
+            
+            const url = "https://wa.me/?text=" + encodeURIComponent(message);
+            window.open(url, '_blank');
+            
+            // Simulate referral count increase
+            setTimeout(() => {
+                referralCount++;
+                localStorage.setItem('referralCount', referralCount);
+                updateReferralStats();
+                checkRedeemEligibility();
+                
+                // Add referral bonus (1000 coins per referral)
+                coins += 1000;
+                totalCoinsEarned += 1000;
+                localStorage.setItem('userCoins', coins);
+                localStorage.setItem('totalCoinsEarned', totalCoinsEarned);
+                updateCoinDisplay();
+                
+                showToast("🎉 🪙 1,000 Referral Bonus Coins Added!");
+            }, 1000);
+        }
+
+        function updateReferralStats() {
+            const referralCountElement = document.getElementById('referralCount');
+            const progressBar = document.getElementById('referralProgress');
+            const progressText = document.getElementById('progressText');
+            
+            if (referralCountElement) {
+                referralCountElement.textContent = referralCount;
+            }
+            
+            if (progressBar) {
+                const progress = Math.min((referralCount / 10) * 100, 100);
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            if (progressText) {
+                progressText.textContent = `${referralCount} out of 10 referrals completed`;
+            }
+        }
+
+        // Redeem functions - COIN SYSTEM
+        function checkRedeemEligibility() {
+            const redeemBtn = document.getElementById('redeemBtn');
+            const payFeeBtn = document.getElementById('payFeeBtn');
+            
+            if (coins >= 10000 && referralCount >= 10 && hasPaidProcessingFee) {
+                redeemBtn.disabled = false;
+                redeemBtn.style.background = 'linear-gradient(45deg, var(--primary), var(--secondary))';
+                redeemBtn.textContent = 'Redeem ₹1000 (10,000 Coins)';
+            } else if (coins >= 10000 && referralCount >= 10 && !hasPaidProcessingFee) {
+                redeemBtn.disabled = true;
+                redeemBtn.style.background = '#cccccc';
+                redeemBtn.textContent = 'Pay ₹100 Processing Fee First';
+                payFeeBtn.disabled = false;
+            } else {
+                redeemBtn.disabled = true;
+                redeemBtn.style.background = '#cccccc';
+                
+                if (coins < 10000) {
+                    redeemBtn.textContent = `Need ${10000 - coins} More Coins`;
+                } else if (referralCount < 10) {
+                    redeemBtn.textContent = `Need ${10 - referralCount} More Referrals`;
+                } else {
+                    redeemBtn.textContent = 'Complete Requirements to Redeem';
+                }
+                payFeeBtn.disabled = true;
+            }
+        }
+
+        function payProcessingFee() {
+            // In real app, this would redirect to payment gateway
+            showToast("🔗 Redirecting to payment gateway...");
+            
+            setTimeout(() => {
+                hasPaidProcessingFee = true;
+                localStorage.setItem('hasPaidProcessingFee', 'true');
+                
+                checkRedeemEligibility();
+                
+                showToast("✅ Processing fee paid! You can now redeem.");
+            }, 2000);
+        }
+
+        // User authentication
+        function loginUser() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (email && password) {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                showToast("✅ Login successful!");
+                showPage('scratchPage');
+            } else {
+                showToast("❌ Please enter email and password");
+            }
+        }
+
+        function registerUser() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            
+            if (name && email && password) {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userName', name);
+                localStorage.setItem('userEmail', email);
+                showToast("✅ Registration successful!");
+                showPage('scratchPage');
+                
+                // Update user info
+                document.querySelector('.user-name').textContent = name;
+            } else {
+                showToast("❌ Please fill all fields");
+            }
+        }
+
+        // Admin functions - UPDATED CREDENTIALS
+        function showAdmin() {
+            const password = prompt("Enter Admin Password:");
+            if (password === "Samim@#781185") {
+                document.getElementById('adminPanel').style.display = 'flex';
+            } else {
+                showToast("❌ Invalid admin password!");
+            }
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
